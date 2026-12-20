@@ -8,7 +8,7 @@ using UnityEngine.SceneManagement;
 public static class ChillRoomChristmasPreview {
  const string Src="Assets/Gaen/JPIntegrated/ChillRoom Doppel Quality Safe Active Release.unity";
  const string Root="Assets/Gaen/SeasonalChristmas";
- const string Preview=Root+"/ChillRoom Christmas Preview V4.unity";
+ const string Preview=Root+"/ChillRoom Christmas Preview V8.unity";
  const string Vendor="Assets/Revolving Pizza Games/Christmas Props/";
  static readonly Dictionary<Texture2D,Texture2D> Textures=new Dictionary<Texture2D,Texture2D>();
  static readonly Dictionary<Material,Material> Materials=new Dictionary<Material,Material>();
@@ -80,10 +80,10 @@ public static class ChillRoomChristmasPreview {
   var entry=Zone("01 Entrance - tree, baubles and presents");
   var living=Zone("02 Living room - wreaths and stars");
   var cinema=Zone("03 Cinema - wreath and stars");
+  var roof=Zone("04 Rooftop - wreath and rail garland");
   var lit=Asset<Material>("t:Material","CP_Tree_Leaves_Lights.mat");
-  var tree=Place(stage,entry,"CP_Tree",new Vector3(5.34f,.105f,2.82f),1.78f,1.15f,0,true,lit);
-  // A slightly slimmer silhouette preserves the open sightline to the three QR posters.
-  var t=tree.transform;var ts=t.localScale;t.localScale=new Vector3(ts.x*.77f,ts.y,ts.z*.77f);
+  var tree=Place(stage,entry,"CP_Tree",new Vector3(5.21f,.105f,2.77f),1.78f,1.15f,0,true,lit);
+  // Apply uniform scale to preserve branch/trunk proportions. The layout, not stretching, handles QR clearance.
   var b=B(tree);
   var deco=(GameObject)PrefabUtility.InstantiatePrefab(Asset<GameObject>("t:Prefab","CP_Tree_Deco_Balls.prefab"),stage);
   deco.transform.SetParent(tree.transform,false);deco.transform.localPosition=Vector3.zero;
@@ -94,21 +94,83 @@ public static class ChillRoomChristmasPreview {
   Place(stage,entry,"CP_Present_Small_2",new Vector3(4.97f,.105f,2.69f),.21f,.25f,-12);
   Place(stage,entry,"CP_Present_Large_1",new Vector3(5.11f,.105f,3.10f),.17f,.23f,27);
   Place(stage,entry,"CP_Present_Small_2",new Vector3(5.51f,.105f,3.15f),.14f,.19f,-15);
-  Place(stage,living,"CP_Wreath_1",new Vector3(2.76f,2.38f,6.02f),.51f,.51f,180,false);
-  Place(stage,living,"CP_Deco_Star_Large_1",new Vector3(2.20f,2.47f,6.01f),.26f,.26f,180,false);
-  Place(stage,living,"CP_Deco_Star_1_1",new Vector3(3.25f,2.33f,6.01f),.19f,.19f,180,false);
-  Place(stage,living,"CP_Deco_Star_1_1",new Vector3(1.77f,2.38f,6.01f),.15f,.15f,180,false);
-  Place(stage,cinema,"CP_Wreath_2",new Vector3(4.23f,5.89f,-3.45f),.47f,.47f,0,false);
-  Place(stage,cinema,"CP_Deco_Star_Large_1",new Vector3(4.65f,5.85f,-3.45f),.28f,.28f,0,false);
-  Place(stage,cinema,"CP_Deco_Star_1_1",new Vector3(4.93f,5.80f,-3.45f),.19f,.19f,0,false);
+  Place(stage,living,"CP_Wreath_1",new Vector3(2.76f,3.23f,5.98f),.51f,.51f,180,false);
+  Place(stage,living,"CP_Deco_Star_Large_1",new Vector3(2.20f,3.26f,5.97f),.26f,.26f,180,false);
+  Place(stage,living,"CP_Deco_Star_1_1",new Vector3(3.25f,3.19f,5.97f),.19f,.19f,180,false);
+  Place(stage,living,"CP_Deco_Star_1_1",new Vector3(1.77f,3.19f,5.97f),.15f,.15f,180,false);
+  Place(stage,cinema,"CP_Wreath_2",new Vector3(.35f,6.32f,-3.55f),.47f,.47f,0,false);
+  Place(stage,cinema,"CP_Deco_Star_Large_1",new Vector3(-.02f,6.44f,-3.55f),.28f,.28f,0,false);
+  Place(stage,cinema,"CP_Deco_Star_1_1",new Vector3(.76f,6.39f,-3.55f),.19f,.19f,0,false);
+  Place(stage,roof,"CP_Wreath_1",new Vector3(2.58f,10.81f,-2.35f),.45f,.45f,180,false);
+  Garland(roof,new Vector3(6.12f,10.42f,-.519f),new Vector3(6.12f,10.42f,3.133f),"Terrace rail swags");
+  Place(stage,roof,"CP_Deco_Star_1_1",new Vector3(6.08f,10.40f,-.519f),.15f,.15f,90,false);
+  Place(stage,roof,"CP_Deco_Star_1_1",new Vector3(6.08f,10.40f,3.133f),.15f,.15f,90,false);
+  Place(stage,roof,"CP_Wreath_2",new Vector3(6.07f,10.17f,1.307f),.42f,.42f,90,false);
+  Garland(living,new Vector3(1.45f,3.51f,5.97f),new Vector3(3.63f,3.51f,5.97f),"Living room swag");
+  Garland(cinema,new Vector3(-.53f,6.70f,-3.55f),new Vector3(1.19f,6.70f,-3.55f),"Cinema doorway swag");
   foreach(Transform zone in root)foreach(Transform prop in zone)Debug.Log("CHRISTMAS_PREVIEW "+prop.name+" "+B(prop.gameObject));
   AssetDatabase.SaveAssets();EditorSceneManager.MarkSceneDirty(stage);
   if(!EditorSceneManager.SaveScene(stage))throw new Exception("Could not save preview");
   Selection.activeGameObject=tree;var sceneView=SceneView.lastActiveSceneView;if(sceneView)sceneView.LookAt(b.center,Quaternion.LookRotation(new Vector3(1,-.12f,.22f)),2.1f,false,true);
   Debug.Log("CHRISTMAS_PREVIEW_SAVED "+stage.path);
   Capture("Christmas-entrance.png",new Vector3(1.83f,1.55f,3.30f),new Vector3(5.75f,1.32f,3.80f),56f);
-  Capture("Christmas-cinema.png",new Vector3(4.40f,5.60f,-.75f),new Vector3(4.20f,5.75f,-3.55f),51f);
-  Capture("Christmas-living.png",new Vector3(2.65f,1.62f,3.54f),new Vector3(2.78f,2.1f,6.03f),57f);
+  Capture("Christmas-cinema.png",new Vector3(1.02f,5.65f,-.45f),new Vector3(.50f,6.18f,-3.58f),52f);
+  Capture("Christmas-living.png",new Vector3(2.65f,1.65f,3.06f),new Vector3(2.65f,2.91f,6.03f),59f);
+  Capture("Christmas-rooftop.png",new Vector3(3.28f,10.87f,2.90f),new Vector3(6.16f,10.23f,1.35f),56f);
+ }
+ static Material GarlandGreen(){
+  var path=Root+"/Variants/Chill_GarlandPine.mat";
+  var m=AssetDatabase.LoadAssetAtPath<Material>(path);if(m)return m;
+  m=new Material(Shader.Find("Standard"));m.color=new Color(.055f,.22f,.108f);m.SetFloat("_Glossiness",.16f);
+  AssetDatabase.CreateAsset(m,path);return m;
+ }
+ static void Garland(Transform root,Vector3 a,Vector3 b,string label){
+  var group=new GameObject(label);group.transform.SetParent(root,false);group.transform.position=a;
+  var dir=(b-a).normalized;var side=Vector3.Cross(dir,Vector3.up).normalized;
+  const int count=24, sides=6; var verts=new List<Vector3>();var triangles=new List<int>();
+  var goldVerts=new List<Vector3>();var goldTris=new List<int>();
+  Vector3 Cord(float u)=>Vector3.Lerp(Vector3.zero,b-a,u)-Vector3.up*(.15f*Mathf.Sin(2f*Mathf.PI*u)*Mathf.Sin(2f*Mathf.PI*u));
+  for(var i=0;i<=count;i++){
+   float u=(float)i/count;var pos=Cord(u);
+   for(var k=0;k<sides;k++){
+    float arc=k*2f*Mathf.PI/sides;
+    float radius=.031f+.006f*Mathf.Sin(i*1.63f+k*2.7f);
+    verts.Add(pos+(Mathf.Cos(arc)*side+Mathf.Sin(arc)*Vector3.up)*radius);
+    if(i<count){var x=i*sides+k;var y=i*sides+(k+1)%sides;triangles.AddRange(new[]{x,x+sides,y,y,x+sides,y+sides});}
+   }
+   if(i%3==1){
+    Vector3 p=pos-Vector3.up*.032f;
+    int j=goldVerts.Count;const float r=.021f;
+    goldVerts.AddRange(new[]{p+Vector3.up*r,p-Vector3.up*r,p+side*r,p-side*r,p+dir*r,p-dir*r});
+    foreach(var x in new[]{0,2,4,0,4,3,0,3,5,0,5,2,1,4,2,1,3,4,1,5,3,1,2,5})goldTris.Add(j+x);
+   }
+  }
+  // Add jagged pine sprigs to the same mesh, double sided so the rail reads well from both sides.
+  int sprigs=Mathf.Max(20,Mathf.RoundToInt((b-a).magnitude*16f));
+  for(int i=0;i<=sprigs;i++){
+   var u=(float)i/sprigs;var p=Cord(u);
+   for(int k=0;k<3;k++){
+    float angle=2.399963f*i+2.094395f*k;
+    var outward=Mathf.Cos(angle)*side+Mathf.Sin(angle)*Vector3.up;
+    var across=Vector3.Cross(dir,outward).normalized;
+    var tip=p+outward*(.044f+.013f*Mathf.Sin(i*1.21f+k*4f))+dir*(k%2==0?.043f:-.041f);
+    int j=verts.Count;
+    verts.Add(p+dir*.013f);verts.Add(p+outward*.024f-across*.015f);verts.Add(tip);verts.Add(p+outward*.020f+across*.013f);
+    triangles.AddRange(new[]{j,j+1,j+2,j,j+2,j+3});
+    var n=Vector3.Cross(verts[j+1]-verts[j],verts[j+2]-verts[j]).normalized;
+    for(int l=0;l<4;l++)verts.Add(verts[j+l]-n*.0007f);
+    triangles.AddRange(new[]{j+6,j+5,j+4,j+7,j+6,j+4});
+   }
+  }
+  AddMesh("Pine braid",verts,triangles,GarlandGreen());
+  AddMesh("Warm gold beads",goldVerts,goldTris,WarmGold());
+  void AddMesh(string name,List<Vector3> vv,List<int> tt,Material m){
+   var file=Root+"/Variants/V8_"+label.Replace(' ','_')+"_"+name.Replace(' ','_')+".asset";
+   var mesh=AssetDatabase.LoadAssetAtPath<Mesh>(file);
+   if(!mesh){mesh=new Mesh{name=label+" "+name};mesh.SetVertices(vv);mesh.SetTriangles(tt,0);mesh.RecalculateNormals();mesh.RecalculateBounds();AssetDatabase.CreateAsset(mesh,file);}
+   var g=new GameObject(name,typeof(MeshFilter),typeof(MeshRenderer));g.transform.SetParent(group.transform,false);
+   g.GetComponent<MeshFilter>().sharedMesh=mesh;g.GetComponent<MeshRenderer>().sharedMaterial=m;
+  }
  }
  static void Capture(string name,Vector3 eye,Vector3 target,float fov){
   const int w=1120,h=760;
